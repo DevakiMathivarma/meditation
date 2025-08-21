@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Therapy | list of therapies{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/therapy_list.css' %}">
+{% endblock %}
+{% block content %}
+<section class="dp-therapy">
+  <div class="container">
+
+    <!-- Title -->
+    <h2 class="dp-th-title reveal t0">DEE PLUS Therapy</h2>
+
+    <!-- Content row -->
+    <div class="row align-items-center dp-th-row">
+      <!-- Left: Copy -->
+      <div class="col-lg-7 order-2 order-lg-1">
+        <p class="dp-th-copy reveal t1">
+          Therapy is a process where a person works with a trained professional to explore thoughts, feelings,
+          and behaviors in order to improve mental health, cope with challenges, and promote personal growth.
+          It can include talking, practicing new skills, or using specific techniques to heal, understand oneself better,
+          or manage life more effectively.
+        </p>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="col-lg-5 order-1 order-lg-2 d-flex justify-content-lg-end justify-content-center">
+        <figure class="dp-th-figure reveal t2">
+          <img src="{% static 'images/client.png' %}" alt="Therapy session" class="dp-th-img">
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="services-section py-5">
+<div class="container text-center py-5">
+  <h2 class="mb-4 text-purple">Our Services</h2>
+  <div class="row justify-content-center">
+    {% for therapy in therapies %}
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="therapy-card">
+          <a href="{% url 'therapy_detail' therapy.slug %}">
+            {% if therapy.image %}
+              <img src="{{ therapy.image.url }}" alt="{{ therapy.title }}">
+            {% endif %}
+            <h5>{{ therapy.title }}</h5>
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+</section>
+  <script src="{% static 'js/therapy.js' %}"></script>
+{% endblock %}

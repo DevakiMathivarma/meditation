@@ -1,0 +1,390 @@
+[
+  {
+    "model": "core.therapy",
+    "pk": 1,
+    "fields": {
+      "title": "Family Therapy",
+      "description": "Family issues can be one of the biggest mental health stressors in a person's life. Seeking help through family therapy can be an important step toward healing for you and your loved ones.",
+      "slug": "family-therapy",
+      "image": "/static/images/family.jpg"
+    }
+  },
+  {
+    "model": "core.therapy",
+    "pk": 2,
+    "fields": {
+      "title": "Individual Therapy",
+      "description": "Individual therapy helps people work one-on-one with a therapist in a safe, confidential space. It focuses on personal issues like stress, anxiety, depression, trauma, or self-growth.",
+      "slug": "individual-therapy",
+      "image": "/static/images/indi.jpg"
+    }
+  },
+  {
+    "model": "core.therapy",
+    "pk": 3,
+    "fields": {
+      "title": "Couples Therapy",
+      "description": "Couples therapy focuses on improving communication, resolving conflicts, and strengthening the relationship between partners.",
+      "slug": "couples-therapy",
+      "image": "/static/images/couple.jpeg"
+    }
+  },
+  {
+    "model": "core.therapy",
+    "pk": 4,
+    "fields": {
+      "title": "Group Therapy",
+      "description": "Group therapy brings people with similar challenges together under the guidance of a therapist. It helps members share experiences and learn from each other.",
+      "slug": "group-therapy",
+      "image": "/static/images/group.jpg"
+    }
+  },
+  {
+    "model": "core.therapy",
+    "pk": 5,
+    "fields": {
+      "title": "Online Therapy",
+      "description": "Online therapy (teletherapy) provides counseling services through video calls, chat, or phone, offering accessibility and privacy from home.",
+      "slug": "online-therapy",
+      "image": "/static/images/online.jpg"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 11,
+    "fields": {
+      "therapy": 1,
+      "title": "Understanding 'Family Of Origin' Work in Therapy",
+      "description": "Learn how family of origin influences your current relationships and behaviors.",
+      "reviewed_by": "Rotary – LCP",
+      "image": "/static/images/f1.jpg"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 12,
+    "fields": {
+      "therapy": 1,
+      "title": "How Structural Family Therapy Works",
+      "description": "Explore techniques that restructure family dynamics for healthier communication.",
+      "reviewed_by": "Carno – MD",
+      "image": "/static/images/f2.jpg"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 13,
+    "fields": {
+      "therapy": 1,
+      "title": "What to Know About Internal Family System (IFS) Therapy",
+      "description": "Understand how IFS identifies inner parts and promotes self-healing.",
+      "reviewed_by": "Rotary – MD",
+      "image": "/static/images/f3.jpg"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 14,
+    "fields": {
+      "therapy": 1,
+      "title": "What is Filial Therapy?",
+      "description": "Discover how parents use play to strengthen emotional bonds with children.",
+      "reviewed_by": "Rotary – LCP",
+      "image": "/static/images/f4.jpg"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 15,
+    "fields": {
+      "therapy": 1,
+      "title": "Parent–Child Interaction Therapy",
+      "description": "A structured approach that improves parenting skills and child behavior.",
+      "reviewed_by": "Rotary – LCP",
+      "image": "/static/images/f5.jpg"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 16,
+    "fields": {
+      "therapy": 1,
+      "title": "How to Mentally Prepare for Motherhood, According to Parenting Coach",
+      "description": "Guidance for new mothers to handle emotional and mental challenges.",
+      "reviewed_by": "Rotary – LCP",
+      "image": "/static/images/f6.PNG"
+    }
+  },
+
+
+ 
+  {
+    "model": "core.therapydetail",
+    "pk": 21,
+    "fields": {
+      "therapy": 2,
+      "title": "What Happens in Individual Therapy?",
+      "description": "One-on-one sessions in a safe, confidential space.",
+      "reviewed_by": "Dr. Martin – Psychologist",
+      "image": "/static/images/i1.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 22,
+    "fields": {
+      "therapy": 2,
+      "title": "Cognitive Behavioral Therapy (CBT)",
+      "description": "Change negative thinking patterns through CBT.",
+      "reviewed_by": "Dr. Anita – MD",
+      "image": "/static/images/i2.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 23,
+    "fields": {
+      "therapy": 2,
+      "title": "Mindfulness in Therapy",
+      "description": "Using mindfulness techniques to reduce stress.",
+      "reviewed_by": "Dr. Ray – LCP",
+      "image": "/static/images/i3.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 24,
+    "fields": {
+      "therapy": 2,
+      "title": "How Long Does Therapy Take?",
+      "description": "Typical session lengths and therapy durations.",
+      "reviewed_by": "Dr. Sophia – MD",
+      "image": "/static/images/i4.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 25,
+    "fields": {
+      "therapy": 2,
+      "title": "Dealing with Stress",
+      "description": "Learn coping skills for managing daily stress.",
+      "reviewed_by": "Dr. Allen – Psychologist",
+      "image": "/static/images/i5.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 26,
+    "fields": {
+      "therapy": 2,
+      "title": "Building Self-Confidence",
+      "description": "Therapy to improve self-esteem and confidence.",
+      "reviewed_by": "Dr. Maria – LCP",
+      "image": "/static/images/i6.PNG"
+    }
+  },
+
+  {
+    "model": "core.therapydetail",
+    "pk": 31,
+    "fields": {
+      "therapy": 3,
+      "title": "What is Couples Counseling?",
+      "description": "Therapy helps partners understand each other better.",
+      "reviewed_by": "Dr. Allen – MD",
+      "image": "/static/images/c1.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 32,
+    "fields": {
+      "therapy": 3,
+      "title": "Communication Techniques for Couples",
+      "description": "Tools to resolve misunderstandings.",
+      "reviewed_by": "Dr. Sara – LCP",
+      "image": "/static/images/c2.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 33,
+    "fields": {
+      "therapy": 3,
+      "title": "Conflict Resolution in Relationships",
+      "description": "Safe space for disagreements and solutions.",
+      "reviewed_by": "Dr. James – MD",
+      "image": "/static/images/c3.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 34,
+    "fields": {
+      "therapy": 3,
+      "title": "Preparing for Marriage Through Therapy",
+      "description": "Premarital counseling for long-term relationships.",
+      "reviewed_by": "Dr. Mona – LCP",
+      "image": "/static/images/c4.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 35,
+    "fields": {
+      "therapy": 3,
+      "title": "Trust Building in Relationships",
+      "description": "Learn how to rebuild and strengthen trust.",
+      "reviewed_by": "Dr. Noel – Psychologist",
+      "image": "/static/images/c5.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 36,
+    "fields": {
+      "therapy": 3,
+      "title": "Balancing Work and Love",
+      "description": "Managing stress between career and relationship.",
+      "reviewed_by": "Dr. Aisha – MD",
+      "image": "/static/images/c6.PNG"
+    }
+  },
+
+
+  {
+    "model": "core.therapydetail",
+    "pk": 41,
+    "fields": {
+      "therapy": 4,
+      "title": "What to Expect in Group Therapy?",
+      "description": "Structure and flow of group sessions.",
+      "reviewed_by": "Dr. Chris – MD",
+      "image": "/static/images/g1.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 42,
+    "fields": {
+      "therapy": 4,
+      "title": "Benefits of Peer Support",
+      "description": "How listening to others reduces isolation.",
+      "reviewed_by": "Dr. Fiona – LCP",
+      "image": "/static/images/g2.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 43,
+    "fields": {
+      "therapy": 4,
+      "title": "Types of Group Therapy",
+      "description": "Support, skills development, psychoeducation.",
+      "reviewed_by": "Dr. Rachel – MD",
+      "image": "/static/images/g3.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 44,
+    "fields": {
+      "therapy": 4,
+      "title": "Is Group Therapy Right for You?",
+      "description": "Who benefits most from group settings.",
+      "reviewed_by": "Dr. David – Psychologist",
+      "image": "/static/images/g4.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 45,
+    "fields": {
+      "therapy": 4,
+      "title": "Role of Therapist in Groups",
+      "description": "How the facilitator guides group interactions.",
+      "reviewed_by": "Dr. Helen – MD",
+      "image": "/static/images/g5.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 46,
+    "fields": {
+      "therapy": 4,
+      "title": "Overcoming Social Anxiety",
+      "description": "Group support to handle social fears.",
+      "reviewed_by": "Dr. Omar – LCP",
+      "image": "/static/images/g6.PNG"
+    }
+  },
+
+  
+  {
+    "model": "core.therapydetail",
+    "pk": 51,
+    "fields": {
+      "therapy": 5,
+      "title": "How Online Therapy Works",
+      "description": "Sessions via video, phone, or chat.",
+      "reviewed_by": "Dr. Eva – MD",
+      "image": "/static/images/o1.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 52,
+    "fields": {
+      "therapy": 5,
+      "title": "Advantages of Online Therapy",
+      "description": "Accessibility, affordability, and comfort.",
+      "reviewed_by": "Dr. Mark – LCP",
+      "image": "/static/images/o2.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 53,
+    "fields": {
+      "therapy": 5,
+      "title": "Privacy and Confidentiality",
+      "description": "Secure and safe communication methods.",
+      "reviewed_by": "Dr. Neha – MD",
+      "image": "/static/images/o3.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 54,
+    "fields": {
+      "therapy": 5,
+      "title": "Is Online Therapy Effective?",
+      "description": "Studies show it’s equally effective as in-person.",
+      "reviewed_by": "Dr. Olivia – Psychologist",
+      "image": "/static/images/o4.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 55,
+    "fields": {
+      "therapy": 5,
+      "title": "Choosing the Right Platform",
+      "description": "Tips for selecting a secure telehealth app.",
+      "reviewed_by": "Dr. Peter – MD",
+      "image": "/static/images/o5.PNG"
+    }
+  },
+  {
+    "model": "core.therapydetail",
+    "pk": 56,
+    "fields": {
+      "therapy": 5,
+      "title": "Blending Online and In-Person Sessions",
+      "description": "Hybrid approaches for better flexibility.",
+      "reviewed_by": "Dr. Latha – LCP",
+      "image": "/static/images/o6.PNG"
+    }
+  }
+]

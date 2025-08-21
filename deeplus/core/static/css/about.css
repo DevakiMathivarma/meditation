@@ -1,0 +1,234 @@
+  body { background: #f6e8e6; }
+
+  .about-wrap{
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 60px 24px;
+  }
+
+  .about-title{
+    font-family: "Georgia", serif;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 40px;
+    color: #111;
+  }
+
+  .about-photo{
+    width: 100%;
+    height: 250px;
+    max-width: 410px;
+    border-radius: 6px;
+    object-fit: cover;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .about-h2{
+    font-family: "Georgia", serif;
+    font-weight: 700;
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .about-copy{
+    font-size: 21px;
+    line-height: 1.7;
+    color: #222;
+
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .anim { animation: fadeIn .6s ease both; }
+
+  /* -----------content section--------- */
+   .hp-about-rows { background: #f6e8e6; padding: 40px 0 80px; }
+
+  /* Each row spacing – generous, like the screenshot */
+  .about-block { padding: 52px 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .about-block:last-child { border-bottom: 0; }
+
+  /* Headings: centered, bold, bookish serif */
+  .about-h{
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 800;
+    text-align: center;
+    color: #0f0f0f;
+    font-size: 28px;          /* pixel-tight to the screenshot */
+    line-height: 1.2;
+    margin: 0 0 18px;
+  }
+
+  /* Paragraphs: very large, centered, with controlled width */
+  .about-copy{
+    font-family: "Georgia", "Times New Roman", serif;
+    color: #151515;
+    text-align: center;
+    font-size: 24.5px;        /* big, readable, matches screenshot feel */
+    line-height: 1.75;        /* airy lines as shown */
+    max-width: 980px;         /* exact line length (pixel-control) */
+    margin: 0 auto;           /* center the block under the heading */
+    letter-spacing: 0.1px;
+  }
+
+  /* Right image – perfect circle, fixed visual size */
+  .about-round{
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    border: 4px solid rgba(255,255,255,.75);
+    background: #e9e9e9;
+  }
+
+  /* Responsive behavior: keep the design intact */
+  @media (max-width: 992px){
+    .about-block { padding: 40px 0; }
+    .about-round { width: 160px; height: 160px; margin-top: 18px; }
+    .about-copy { font-size: 21px; max-width: 760px; }
+  }
+  @media (max-width: 576px){
+    .about-copy { font-size: 19px; max-width: 92vw; }
+    .about-round { width: 140px; height: 140px; }
+  }
+
+  /* ===== Animations: silky, staged ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .reveal { opacity: 0; }
+  .reveal.show { opacity: 1; animation: fadeUp .6s ease both; }
+  .img-reveal.reveal.show { animation: fadeInRight .6s ease both; }
+
+  /* Stagger per row */
+  .about-block .title-reveal.reveal.show { animation-delay: .05s; }
+  .about-block .text-reveal.reveal.show  { animation-delay: .12s; }
+  .about-block .img-reveal.reveal.show   { animation-delay: .18s; }
+
+  /* -----------teachers sectino----- */
+  /* Section background to match your page */
+.teachers-wrap{
+  background:#f6e8e6;           /* soft blush */
+  padding: 38px 0 70px;
+}
+
+/* Title – bold, centered, print-style serif */
+.teachers-title{
+  font-family: "Georgia","Times New Roman",serif;
+  font-weight: 800;
+  text-align: center;
+  color:#0e0e0e;
+  letter-spacing:.2px;
+  font-size: 40px;              /* matches screenshot scale */
+  line-height:1.15;
+  margin: 0 0 22px;
+}
+
+/* Card – rounded rectangle with deep right/bottom shadow */
+.teacher-card{
+  --card-pad-x: 26px;
+  --card-pad-y: 26px;
+  background:#fff;
+  border-radius: 26px;
+  padding: var(--card-pad-y) var(--card-pad-x) 32px;
+  width:100%;
+  max-width: 390px;             /* visual width like screenshot */
+  margin: 0 auto;
+  text-align:center;
+  position:relative;
+
+  /* dual shadow: soft glow + directional drop (right/bottom) */
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.18),
+    12px 12px 0 rgba(0,0,0,.06);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s;
+}
+.teacher-card:hover{
+  transform: translateY(-6px);
+  box-shadow:
+    0 26px 54px rgba(0,0,0,.22),
+    16px 16px 0 rgba(0,0,0,.06);
+}
+
+/* Round avatar with subtle lifted shadow */
+.teacher-avatar{
+  width: 210px;                 /* image diameter */
+  height: 170px;
+  margin: 6px auto 16px;
+  border-radius: 50%;
+  overflow:hidden;
+  position:relative;
+  box-shadow: 0 12px 20px rgba(0,0,0,.18);
+  background:#eee;
+}
+.teacher-avatar img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+}
+
+/* Name – bold serif */
+.teacher-name{
+  font-family: "Georgia","Times New Roman",serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height:1.15;
+  margin: 8px 0 6px;
+  color:#0f0f0f;
+}
+
+/* Bio – large, readable serif copy with tight column */
+.teacher-bio{
+  font-family: "Georgia","Times New Roman",serif;
+  font-size: 22px;              /* large, like screenshot */
+  line-height: 1.6;
+  color:#171717;
+  max-width: 460px;             /* keeps the same measure */
+  margin: 0 auto;
+}
+
+/* Ensure equal height cards in the grid */
+@supports (align-content: stretch){
+  .teacher-card{ display:flex; flex-direction:column; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px){
+  .teacher-bio{ font-size: 21px; }
+  .teacher-avatar{ width: 100px; height:120px; }
+}
+@media (max-width: 992px){
+  .teachers-title{ font-size: 34px; }
+  .teacher-card{ max-width: 480px; }
+}
+@media (max-width: 576px){
+  .teacher-bio{ font-size: 19px; }
+  .teacher-avatar{ width: 100px; height:170px; }
+}
+
+/* ===== WOW-style reveal animations ===== */
+.reveal{ opacity:0; transform: translateY(16px) scale(.98); }
+.reveal.show{
+  opacity:1; transform: translateY(0) scale(1);
+  animation: cardIn .7s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes cardIn{
+  from{ opacity:0; transform: translateY(22px) scale(.96); filter: blur(2px); }
+  to  { opacity:1; transform: translateY(0)   scale(1);    filter: blur(0); }
+}
+.t-delay-0{ animation-delay: 0s!important; }
+.t-delay-1{ animation-delay: .06s!important; }
+.t-delay-2{ animation-delay: .12s!important; }
+.t-delay-3{ animation-delay: .18s!important; }
+.t-delay-4{ animation-delay: .24s!important; }

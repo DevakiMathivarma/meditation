@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact | Dee Plus{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ====== Contact page wrapper ====== */
+  .contact-wrap{ background:#f6e8e6; padding:22px 0 46px; }
+
+  /* hero */
+  .contact-hero{
+    width:min(820px, 92vw);
+    height:420px;
+    margin:0 auto 12px auto;
+    border-radius:4px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 10px 26px rgba(0,0,0,.12);
+  }
+  .contact-hero img{ width:100%; height:100%; object-fit:cover;  }
+  .hero-quote{
+    position:absolute; left:10%; top:38%;
+    color:black; font-family:"Georgia","Times New Roman",serif;
+    font-size:20px; line-height:1.35; text-shadow:0 2px 6px rgba(0,0,0,.45);
+  }
+
+  /* title */
+  .contact-title{
+    text-align:center; font-family:"Georgia","Times New Roman",serif;
+    font-weight:900; color:#000; font-size:28px; margin:40px 0 30px;
+  }
+
+  /* 2-column zone */
+  .contact-inner{
+    width:min(1100px, 98vw);
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns: 1fr 1.1fr; /* left content || right form */
+    gap:40px;
+  }
+  @media (max-width: 900px){ .contact-inner{ grid-template-columns: 1fr; } }
+
+  /* left content typography */
+  .left-block h5{
+    font-family:"Georgia","Times New Roman",serif; font-weight:800;
+    color:#000; font-size:25px; margin:14px 0 6px;
+  }
+  .left-block p{
+    margin:0 0 10px; color:#111; font-size:22px; line-height:1.5;
+    font-family:"Georgia","Times New Roman",serif;
+  }
+
+  /* form card visuals */
+  .form-card{
+    border-radius:6px; padding:10px 14px 12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+  }
+  .form-row{ margin-bottom:12px; }
+  .c-input, .c-textarea{
+    width:100%; border:2px solid black; border-radius:8px;
+    padding:10px 14px; font-size:14px; font-family:"Georgia","Times New Roman",serif;
+    outline:none; transition:border-color .2s, box-shadow .2s;
+    background:#fff;margin-bottom: 30px;
+  }
+    .c-input::placeholder, .c-textarea::placeholder{
+        font-size: 18px;
+        color:black
+    }
+  .c-input:focus, .c-textarea:focus{
+    border-color:#7b2b7d; box-shadow:0 0 0 3px rgba(123,43,125,.12);
+  }
+  .c-textarea{ height:130px; resize:vertical; }
+
+  /* faux recaptcha row (visual only to match screenshot) */
+  .bot-row{ display:flex; align-items:center; gap:12px; }
+  .bot-box{
+    width:44px; height:44px; border:2px solid #c8c2c8; border-radius:6px;
+    display:grid; place-items:center; cursor:pointer; position:relative;
+  }
+  .bot-box input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .bot-box .tick{
+    width:18px; height:18px; border:2px solid #7b2b7d; border-radius:3px;
+    background:transparent; transform:scale(.9); transition:background .2s;
+  }
+  .bot-box input:checked + .tick{ background:#7b2b7d; box-shadow:inset 0 0 0 3px #fff; }
+  .bot-label{ font-family:"Georgia","Times New Roman",serif; font-size:14px; }
+  .bot-badge{ margin-left:auto; width:64px; height:44px; border:2px solid #c8c2c8; border-radius:6px;
+              background:url("{% static 'images/contact/recaptcha-badge.png' %}") center/contain no-repeat #fff; }
+
+  /* submit button */
+  .btn-contact{
+    margin-top:8px; width:100%; height:38px; border:0; border-radius:8px;
+    background:#6e2b7f; color:#fff; font-family:"Georgia","Times New Roman",serif;
+    font-weight:700; letter-spacing:.2px; cursor:pointer;
+    box-shadow:0 10px 22px rgba(0,0,0,.12);
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-contact:hover{ transform:translateY(-2px); box-shadow:0 16px 30px rgba(0,0,0,.18); background:#5f206f; }
+
+  /* reveal animations */
+  .reveal{ opacity:0; transform:translateY(12px); }
+  .reveal.show{ opacity:1; transform:none; transition:all .5s cubic-bezier(.2,.7,.2,1); }
+  .d0.show{transition-delay:.00s}.d1.show{transition-delay:.06s}.d2.show{transition-delay:.12s}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="contact-wrap">
+  <!-- hero -->
+  <div class="contact-hero reveal d0">
+    <img src="{% static 'images/contact.jpg' %}" alt="Contact Dee Plus">
+    <div class="hero-quote">“Reach out — we’re here to<br>help you find your inner peace.”</div>
+  </div>
+
+  <h3 class="contact-title reveal d1">Contact DEE PLUS</h3>
+
+  <div class="contact-inner reveal d2">
+    <!-- LEFT -->
+    <div class="left-block">
+      <h5>Address:</h5>
+      <p>6, Hethendran Street,<br>
+         Kongu Nagar,<br>
+         Karur - 26<br>
+         Mobile No:<br>
+         +9532 32556<br>
+         E-Mail Id:<br>
+         deepluswell@gmail.com
+      </p>
+
+      <h5>General Enquirers</h5>
+      <p>Got a general question?<br>
+         Please use this Contact Form to reach out to us.</p>
+
+      <h5>Feedback</h5>
+      <p>Do you have something to say about<br>
+         The Guided Meditation Site? Feel free to<br>
+         give us your feedback via this Contact Form.</p>
+
+      <h5>Opening Time</h5>
+      <p>Monday - Sunday<br>
+         9.00 AM TO 9.00PM</p>
+    </div>
+
+    <!-- RIGHT (form) -->
+    <div>
+      <form id="contactForm" class="form-card" method="post" action="{% url 'contact' %}">
+        {% csrf_token %}
+        <div class="form-row">
+          <input type="text" name="name" class="c-input" placeholder="Name" required>
+        </div>
+        <div class="form-row">
+          <input type="text" name="mobile_no" class="c-input" placeholder="Mobile No">
+        </div>
+        <div class="form-row">
+          <input type="email" name="email" class="c-input" placeholder="E-Mail" required>
+        </div>
+        <div class="form-row">
+          <textarea name="message" class="c-textarea" placeholder="Message" required></textarea>
+        </div>
+
+        <div class="form-row bot-row">
+          <label class="bot-box">
+            <input type="checkbox" id="notRobot">
+            <span class="tick"></span>
+          </label>
+          <span class="bot-label">I am Not Robot</span>
+          <span class="bot-badge" aria-hidden="true"></span>
+        </div>
+
+        <button class="btn-contact" type="submit">Contact Us</button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- 
+<script>
+  // reveal on scroll
+  (function(){
+    const io = new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  })();
+
+  // AJAX submit -> alert + clear
+  (function(){
+    const form = document.getElementById('contactForm');
+    if(!form) return;
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      // simple "not robot" guard to match UI
+      if(!document.getElementById('notRobot').checked){
+        alert('Please confirm "I am Not Robot".');
+        return;
+      }
+      const formData = new FormData(form);
+      try{
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: {'X-Requested-With':'XMLHttpRequest'},
+          body: formData
+        });
+        const data = await res.json();
+        if(data.ok){
+          alert('Thank you! Your message has been sent.');
+          form.reset();
+        }else{
+          alert('Please check the form: ' + JSON.stringify(data.errors));
+        }
+      }catch(err){
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  })();
+</script> -->
+
+<script>
+  // reveal on scroll (unchanged)
+  (function(){
+    const io = new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  })();
+
+  // AJAX submit + strict validations
+  (function(){
+    const form = document.getElementById('contactForm');
+    if(!form) return;
+
+    // ---- fields
+    const nameEl   = form.querySelector('input[name="name"]');
+    const phoneEl  = form.querySelector('input[name="mobile_no"]');
+    const emailEl  = form.querySelector('input[name="email"]');
+    const msgEl    = form.querySelector('textarea[name="message"]');
+    const robotEl  = document.getElementById('notRobot');
+
+    // ---- helpers
+    const onlyLettersSpaces = /^[A-Za-z ]+$/;
+    const tenDigits         = /^\d{10}$/;
+    const emailPattern      = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function mark(el, ok){
+      el.style.borderColor = ok ? '#7b2b7d' : '#cc0033';
+      el.style.boxShadow = ok ? '0 0 0 3px rgba(123,43,125,.12)' : '0 0 0 3px rgba(204,0,51,.12)';
+    }
+
+    // Live filtering (no special chars in name; only digits in phone; max 10)
+    if (nameEl) {
+      nameEl.addEventListener('input', () => {
+        nameEl.value = nameEl.value.replace(/[^A-Za-z\s]/g, '');
+      });
+    }
+    if (phoneEl) {
+      phoneEl.addEventListener('input', () => {
+        phoneEl.value = phoneEl.value.replace(/\D/g, '').slice(0, 10);
+      });
+    }
+
+    function validate(){
+      const name   = (nameEl?.value || '').trim();
+      const phone  = (phoneEl?.value || '').trim();
+      const email  = (emailEl?.value || '').trim();
+      const msg    = (msgEl?.value || '').trim();
+
+      let ok = true;
+      let errors = [];
+
+      // Name: letters + spaces only
+      if (!name || !onlyLettersSpaces.test(name)) {
+        ok = false; errors.push('Name must contain letters and spaces only.');
+        mark(nameEl, false);
+      } else { mark(nameEl, true); }
+
+      // Phone: exactly 10 digits
+      if (!tenDigits.test(phone)) {
+        ok = false; errors.push('Mobile No must be exactly 10 digits.');
+        mark(phoneEl, false);
+      } else { mark(phoneEl, true); }
+
+      // Email: basic format
+      if (!emailPattern.test(email)) {
+        ok = false; errors.push('Please enter a valid E-Mail address.');
+        mark(emailEl, false);
+      } else { mark(emailEl, true); }
+
+      // Message: required (min 2 non-space)
+      if (msg.replace(/\s+/g, '').length < 2) {
+        ok = false; errors.push('Message is required.');
+        mark(msgEl, false);
+      } else { mark(msgEl, true); }
+
+      return { ok, errors };
+    }
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+
+      // Not-robot check (unchanged)
+      if(!robotEl?.checked){
+        alert('Please confirm "I am Not Robot".');
+        return;
+      }
+
+      // Strict validations
+      const { ok, errors } = validate();
+      if (!ok) {
+        alert('Please correct the following:\n• ' + errors.join('\n• '));
+        return;
+      }
+
+      // Submit (unchanged)
+      const formData = new FormData(form);
+      try{
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: {'X-Requested-With':'XMLHttpRequest'},
+          body: formData
+        });
+        const data = await res.json();
+        if(data.ok){
+          alert('Thank you! Your message has been sent.');
+          form.reset();
+          // clear styles
+          [nameEl, phoneEl, emailEl, msgEl].forEach(el => { if(el){ el.style.borderColor=''; el.style.boxShadow=''; } });
+        }else{
+          alert('Please check the form: ' + JSON.stringify(data.errors));
+        }
+      }catch(err){
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  })();
+</script>
+
+{% endblock %}

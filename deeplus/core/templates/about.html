@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About • Dee Plus{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="about-wrap">
+  <h1 class="about-title anim">About DEE PLUS</h1>
+
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Image Column -->
+      <div class="col-md-3 text-center text-md-start mb-4 mb-md-0">
+        <img
+          src="{% static 'images/mind.jpg' %}"
+          alt="Meditation pose"
+          class="about-photo anim">
+      </div>
+
+      <!-- Text Column -->
+      <div class="col-md-8">
+        <h2 class="about-h2 anim">Our Mission</h2>
+        <p class="about-copy anim">
+          Our mission is to provide a valuable resource of information and downloads
+          to people who want to evolve mentally, emotionally and spiritually, and
+          to help people become healthier, happier and more peaceful.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- -------content section-------- -->
+ <section class="hp-about-rows">
+  <div class="container">
+
+    <!-- Block 1 -->
+    <div class="row align-items-center about-block">
+      <div class="col-lg-9">
+        <h3 class="about-h title-reveal">Who we are</h3>
+        <p class="about-copy text-reveal">
+          Think of DEE PLUS as your lifelong guide to better mental health. We’re
+          here for you whenever you need us, wherever you are, helping you get through
+          tough times and find joy in every day.
+        </p>
+      </div>
+      <div class="col-lg-3 d-flex justify-content-lg-end justify-content-center img-reveal">
+        <img src="{% static 'images/about1.jfif' %}" alt="Meditation" class="about-round">
+      </div>
+    </div>
+
+    <!-- Block 2 -->
+    <div class="row align-items-center about-block">
+      <div class="col-lg-9">
+        <h3 class="about-h title-reveal">What we do</h3>
+        <p class="about-copy text-reveal">
+          Through evidence-based meditation and mindfulness tools, mental health
+          coaching, therapy, psychiatry, Headspace helps you create life-changing
+          habits to support your mental health and find a healthier, happier you.
+        </p>
+      </div>
+      <div class="col-lg-3 d-flex justify-content-lg-end justify-content-center img-reveal">
+        <img src="{% static 'images/about2.jfif' %}" alt="Meditation" class="about-round">
+      </div>
+    </div>
+
+    <!-- Block 3 -->
+    <div class="row align-items-center about-block">
+      <div class="col-lg-9">
+        <h3 class="about-h title-reveal">How we do it</h3>
+        <p class="about-copy text-reveal">
+          Our four values inform our decisions and how we operate day-to-day:
+          put members first; bring a beginner's mind; seek truth, speak truth;
+          embrace ownership
+        </p>
+      </div>
+      <div class="col-lg-3 d-flex justify-content-lg-end justify-content-center img-reveal">
+        <img src="{% static 'images/about3.jpg' %}" alt="Meditation" class="about-round">
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ------teachers section------- -->
+ <section class="teachers-wrap">
+  <div class="container">
+    <h2 class="teachers-title reveal t-delay-0">Meet DEE PLUS Teachers</h2>
+
+    <div class="row g-4 g-lg-5 justify-content-center">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-3 d-flex">
+        <article class="teacher-card reveal t-delay-1">
+          <div class="teacher-avatar">
+            <img src="{% static 'images/user1.PNG' %}" alt="Kessonga">
+          </div>
+          <h3 class="teacher-name">Kessonga</h3>
+          <p class="teacher-bio">
+            Kessonga is a meditation teacher, therapist, and acupuncturist who has
+            worked with populations of all ages and backgrounds.
+          </p>
+        </article>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-3 d-flex">
+        <article class="teacher-card reveal t-delay-2">
+          <div class="teacher-avatar">
+            <img src="{% static 'images/user2.PNG' %}" alt="Andy">
+          </div>
+          <h3 class="teacher-name">Andy</h3>
+          <p class="teacher-bio">
+            A former Buddhist monk and co-founder of the DEE PLUS app, Andy has
+            guided people in meditation for over 20 years.
+          </p>
+        </article>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-3 d-flex">
+        <article class="teacher-card reveal t-delay-3">
+          <div class="teacher-avatar">
+            <img src="{% static 'images/user3.PNG' %}" alt="Eve">
+          </div>
+          <h3 class="teacher-name">Eve</h3>
+          <p class="teacher-bio">
+            Eve has been with DEE PLUS since the beginning,
+            teaching mindfulness and overseeing our meditation curriculum.
+          </p>
+        </article>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-sm-6 col-lg-3 d-flex">
+        <article class="teacher-card reveal t-delay-4">
+          <div class="teacher-avatar">
+            <img src="{% static 'images/user4.PNG' %}" alt="Dora">
+          </div>
+          <h3 class="teacher-name">Dora</h3>
+          <p class="teacher-bio">
+            Dora is a meditation teacher and former psychiatric nurse who is
+            passionate about the healing powers of connection and community.
+          </p>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <script src="{% static 'js/about.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Approach Form | DEE PLUS{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/approach_form.css' %}">
+{% endblock %}
+{% block content %}
+<section class="approach-form-section">
+  <h2 class="form-title">{{ detail.title }}</h2>
+  <h3 class="form-subtitle">Approach Form</h3>
+
+  <form method="post" class="approach-form" id="approachForm">
+    {% csrf_token %}
+
+    <div class="form-row">
+      <div>
+        <label for="id_first_name">First Name</label>
+        {{ form.first_name }}
+      </div>
+      <div>
+        <label for="id_last_name">Last Name</label>
+        {{ form.last_name }}
+      </div>
+    </div>
+
+    <label for="id_mobile">Mobile No</label>
+    {{ form.mobile }}
+
+    <label for="id_email">E-Mail Id</label>
+    {{ form.email }}
+
+    <label for="id_therapy_days">No. Of Therapy Day</label>
+    {{ form.therapy_days }}
+
+    <label for="id_family_members">Family Members Count</label>
+    {{ form.family_members }}
+
+    <label for="id_address">Address</label>
+    {{ form.address }}
+
+    <label for="id_time_availability">Time Availability</label>
+    {{ form.time_availability }}
+
+    <label for="id_city">Current City</label>
+    {{ form.city }}
+
+    <button type="submit" class="form-submit">Submit</button>
+  </form>
+</section>
+<!-- Popup -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <img src="{% static 'images/pop2.PNG' %}" alt="Accepted">
+    <h3>Your Approach Has been Accepted</h3>
+    <p>Complete your Payment Process Quickly</p>
+    <p>Click Here</p>
+    <a id="uniqueCode" class="unique-code" href="{% url 'payment' %}"></p>
+  </div>
+</div>
+  <script src="{% static 'js/form.js' %}"></script>
+{% endblock %}

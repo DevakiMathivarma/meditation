@@ -1,0 +1,793 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<style>
+    /* Hero Section with Bootstrap Flex */
+.hero-section {
+  position: relative;
+  height: 100vh; /* Full screen height */
+  background: url("{% static 'images/meditation.jpg' %}") no-repeat center center/cover;
+  color: white;
+  overflow: hidden;
+  width:90%;
+  margin: 30px auto;
+}
+
+/* Gradient overlay */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.3) 30%, rgba(255,255,255,0.6) 80%);
+  z-index: 1;
+}
+
+/* Hero content */
+/* .hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1.2s ease both;
+} */
+
+/* Join Now Button (Bootstrap overridden) */
+.btn-join {
+    
+  
+  background: linear-gradient(90deg, #7b2ff7, #00c6ff);
+  border-radius: 50px;
+  color: black !important;
+  font-weight: bold;
+  font-size: 20px;
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 2s ease;
+  text-decoration: none;
+}
+
+.btn-join:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* -----about style---- */
+/* Background section */
+.about-section {
+  position: relative;
+  padding: 80px 0;
+  background: url("{% static 'images/green.jpg' %}") no-repeat center center/cover;
+  overflow: hidden;
+  width: 90%;
+  margin:auto;
+}
+
+/* Left image */
+.about-img {
+  border-radius: 8px;
+  max-width: 100%;
+  animation: fadeInLeft 1.2s ease both;
+}
+
+/* Content box */
+.about-content {
+  padding-left: 30px;  /* gives spacing from image */
+       /* let Bootstrap handle width */
+  animation: fadeInRight 1.2s ease both;
+}
+
+/* Welcome text */
+.welcome-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 5px;
+}
+
+/* Title */
+.about-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #5b0a33; /* deep purple */
+  margin-bottom: 20px;
+  line-height: 1.3;
+  margin-left: 50px;
+}
+
+/* Description */
+.about-desc {
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 30px;
+  line-height: 1.7;
+  
+}
+
+/* Button */
+.btn-about {
+    
+  padding: 14px 25px;
+  background: linear-gradient(90deg, #7b2ff7, #00c6ff);
+  border-radius: 50px;
+  color: black !important;
+  font-weight: bold;
+  font-size: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  display: block;
+  width:50%;
+  margin:auto;
+}
+
+.btn-about:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  text-decoration: none;
+}
+
+/* Animations */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (min-width: 320px) and (max-width: 374px) {
+    .about-content{
+        padding-left: 10px;
+    }
+    .about-title {
+
+  margin-left: 10px;
+}
+.btn-about {
+
+  width:90%;
+  margin:auto;
+}
+}
+/* Responsive */
+@media (max-width: 768px) {
+  .about-content {
+    text-align: center;
+    margin-top: 30px;
+  }
+  .about-title {
+    font-size: 26px;
+  }
+  .about-desc {
+    font-size: 16px;
+  }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .btn-join {
+    font-size: 18px;
+    padding: 12px 30px;
+  }
+}
+
+</style>
+{% endblock %}
+{% block content %}
+<section class="hero-section d-flex align-items-center justify-content-center">
+  <div class="container text-center">
+    <div class="hero-content">
+      <a href="{% url 'therapy_list' %}" class="btn btn-join">Join Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ---meditation section----- -->
+ <section class="dp-stands">
+  <div class="container position-relative">
+
+    <!-- Title -->
+    <h2 class="ds-title reveal t0">
+      What <span>DEE PLUS</span> Stands For
+    </h2>
+
+    <div class="row ds-row">
+      <!-- Left: Acronym list -->
+      <div class="col-lg-6 col-12 ds-left">
+        <ul class="ds-acro">
+          <li class="reveal s0">
+            <span class="ltr">M</span>
+            <div class="txt">
+              <h4>Mindfulness</h4>
+              <p>Being aware of the present</p>
+            </div>
+          </li>
+          <li class="reveal s1">
+            <span class="ltr">E</span>
+            <div class="txt">
+              <h4>Equanimity</h4>
+              <p>Calm and balanced emotions</p>
+            </div>
+          </li>
+          <li class="reveal s2">
+            <span class="ltr">D</span>
+            <div class="txt">
+              <h4>Discipline</h4>
+              <p>Consistency in practice</p>
+            </div>
+          </li>
+          <li class="reveal s3">
+            <span class="ltr">I</span>
+            <div class="txt">
+              <h4>Inner Peace</h4>
+              <p>A state of deep tranquility</p>
+            </div>
+          </li>
+          <li class="reveal s4">
+            <span class="ltr">T</span>
+            <div class="txt">
+              <h4>Tranquility</h4>
+              <p>Soothing the restless mind</p>
+            </div>
+          </li>
+          <li class="reveal s5">
+            <span class="ltr">A</span>
+            <div class="txt">
+              <h4>Awareness</h4>
+              <p>Conscious observation without reaction</p>
+            </div>
+          </li>
+          <li class="reveal s6">
+            <span class="ltr">T</span>
+            <div class="txt">
+              <h4>Transformation</h4>
+              <p>Gradual personal growth</p>
+            </div>
+          </li>
+          <li class="reveal s7">
+            <span class="ltr">I</span>
+            <div class="txt">
+              <h4>Intention</h4>
+              <p>Clarity of purpose</p>
+            </div>
+          </li>
+          <li class="reveal s8">
+            <span class="ltr">O</span>
+            <div class="txt">
+              <h4>Observation</h4>
+              <p>Watching thoughts without control</p>
+            </div>
+          </li>
+          <li class="reveal s9">
+            <span class="ltr">N</span>
+            <div class="txt">
+              <h4>Now</h4>
+              <p>Anchoring yourself in the present moment</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Image + points -->
+      <div class="col-lg-6 col-12 ds-right">
+        <figure class="ds-figure reveal r0">
+          <img src="{% static 'images/yoga1.png' %}" alt="Meditating person" class="ds-img">
+        </figure>
+
+        <h3 class="ds-sub reveal r1">In Therapy Helps With</h3>
+        <ul class="ds-points reveal r2">
+          <li>Reducing stress and anxiety</li>
+          <li>Enhancing focus and clarity</li>
+          <li>Improving emotional regulation</li>
+          <li>Promoting self-awareness</li>
+        </ul>
+      </div>
+
+      <!-- Center divider -->
+      <span class="ds-divider" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ------about section------ -->
+ <section class="about-section">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-md-6 ">
+        <img src="{% static 'images/hand.jpg' %}" alt="Team Hands" class="img-fluid about-img">
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-md-6">
+        <div class="about-content">
+          <p class="welcome-text">Welcome To</p>
+          <h2 class="about-title">
+            <span>Private Psychiatry</span><br>
+            & Therapy Clinic
+          </h2>
+          <p class="about-desc">
+            A specialized healthcare facility offering confidential, personalized mental health services, 
+            including psychiatric evaluations, medication management, and psychotherapy. Designed to provide 
+            discreet, compassionate care for individuals seeking support for emotional, behavioral, or 
+            psychological challenges.
+          </p>
+          <a href="#team" class="btn btn-about">Meet Our Team</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- counter section -->
+ <section class="counter-section" id="stats">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3 col-6">
+        <h2 class="counter" data-target="1586">0</h2>
+        <p>Session Per Year</p>
+      </div>
+      <div class="col-md-3 col-6">
+        <h2 class="counter" data-target="20">0</h2>
+        <p>Year Experience</p>
+      </div>
+      <div class="col-md-3 col-6">
+        <h2 class="counter" data-target="5000">0</h2>
+        <p>Successful Therapy</p>
+      </div>
+      <div class="col-md-3 col-6">
+        <h2 class="counter" data-target="18">0</h2>
+        <p>Specialist in Our team</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dp-services">
+  <div class="container services-wrap">
+
+    <h2 class="svc-title">Our Sevices</h2>
+
+    <div class="services-grid">
+      <!-- ROW 1 -->
+      <a class="svc-card is-plain reveal d0"
+         href="{% url 'therapy_detail' slug='individual-therapy' %}">
+        <h3 class="svc-name">Individual Therapy</h3>
+        <span class="svc-more">Read more</span>
+        <img class="svc-icon" src="{% static 'images/s1.PNG' %}" alt="">
+      </a>
+
+      <a class="svc-card is-img reveal d1"
+         href="{% url 'therapy_detail' slug='teen-therapy' %}">
+        <img src="{% static 'images/th1.jpg' %}" alt="Individual Therapy">
+      </a>
+
+      <a class="svc-card is-accent reveal d2"
+         href="{% url 'therapy_detail' slug='couples-therapy' %}">
+        <h3 class="svc-name">Couples Therapy</h3>
+        <span class="svc-more">Read more</span>
+        <img class="svc-icon" src="{% static 'images/s2.PNG' %}" alt="">
+      </a>
+
+      <a class="svc-card is-plain reveal d3"
+         href="{% url 'therapy_detail' slug='group-therapy' %}">
+        <h3 class="svc-name">Group Therapy</h3>
+        <span class="svc-more">Read more</span>
+        <img class="svc-icon" src="{% static 'images/S3.PNG' %}" alt="">
+      </a>
+
+      <!-- ROW 2 -->
+      <a class="svc-card is-img reveal d4"
+         href="{% url 'therapy_detail' slug='family-therapy' %}">
+        <img src="{% static 'images/th2.jpg' %}" alt="Family Therapy">
+      </a>
+
+      <a class="svc-card is-plain reveal d5"
+         href="{% url 'therapy_detail' slug='family-therapy' %}">
+        <h3 class="svc-name">Family Therapy</h3>
+        <span class="svc-more">Read more</span>
+        <img class="svc-icon" src="{% static 'images/s4.PNG' %}" alt="">
+      </a>
+
+      <a class="svc-card is-img reveal d6"
+         href="{% url 'therapy_detail' slug='group-therapy' %}">
+        <img src="{% static 'images/th3.jpg' %}" alt="Group Therapy">
+      </a>
+
+      <a class="svc-card is-plain reveal d7"
+         href="{% url 'therapy_detail' slug='online-therapy' %}">
+        <h3 class="svc-name">Online Therapy</h3>
+        <span class="svc-more">Read more</span>
+        <img class="svc-icon" src="{% static 'images/s5.PNG' %}" alt="">
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ---------testimonial sections--------- -->
+ <section class="dp-testimonials">
+  <div class="container position-relative">
+
+    <!-- Eyebrow + Title -->
+    <p class="ts-eyebrow reveal r0">Testimonials</p>
+    <h2 class="ts-title reveal r1">What Our Clients Says</h2>
+
+    <!-- Top-right avatar (changes with slide) -->
+    <img id="tsAvatar" class="ts-avatar d-none d-md-block reveal r2"
+         src="{% static 'images/' %}" alt="Client avatar">
+
+    <!-- Stage (text + arrows) -->
+    <div class="ts-stage">
+      <button class="ts-nav ts-prev" aria-label="Previous">
+        <span>&lsaquo;</span>
+      </button>
+
+      <div class="ts-slide">
+        <p id="tsQuote" class="ts-quote reveal r3">
+          “Headspace helped me slow down, breathe, and feel like myself again.
+          The daily check-ins are the perfect reset between a busy day and a calm evening.”
+        </p>
+      </div>
+
+      <button class="ts-nav ts-next" aria-label="Next">
+        <span>&rsaquo;</span>
+      </button>
+    </div>
+
+    <!-- Progress lines -->
+    <div class="ts-dots">
+      <span class="ts-dot active"></span>
+      <span class="ts-dot"></span>
+      <span class="ts-dot"></span>
+      <span class="ts-dot"></span>
+    </div>
+  </div>
+</section>
+<!-- ----team section--- -->
+ <section id="team" class="dp-team">
+  <div class="container position-relative">
+
+    <!-- Header -->
+    <div class="team-head">
+      <p class="team-eyebrow reveal d0">Meet Our Therapist</p>
+      <h2 class="team-title reveal d1">Our Team</h2>
+
+      <!-- Controls at right of title -->
+      <div class="team-ctrls">
+        <button class="team-btn team-prev" aria-label="Previous">
+          <span>←</span>
+        </button>
+        <button class="team-btn team-next" aria-label="Next">
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Viewport -->
+    <div class="team-viewport">
+      <div class="team-track">
+        <!-- Card 1 -->
+        <article class="team-card reveal c0">
+          <img src="{% static 'images/t1.PNG' %}" alt="JansiMerry" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">JansiMerry</h3>
+            <p class="team-role">Clinical Director /<br>Psychologist</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="team-card reveal c1">
+          <img src="{% static 'images/t2.PNG' %}" alt="Rizza" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">Rizza</h3>
+            <p class="team-role">Psychologist</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="team-card reveal c2">
+          <img src="{% static 'images/t3.PNG' %}" alt="John Smith" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">john Smith</h3>
+            <p class="team-role">Clinical Director /<br>Psychologist</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="team-card reveal c3">
+          <img src="{% static 'images/t4.PNG' %}" alt="Brady John" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">Brady John</h3>
+            <p class="team-role">Psychologist</p>
+          </div>
+        </article>
+
+        <!-- Extra cards so carousel can move one-by-one -->
+        <article class="team-card">
+          <img src="{% static 'images/user3.PNG' %}" alt="Ava Patel" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">Ava Patel</h3>
+            <p class="team-role">Psychotherapist</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img src="{% static 'images/user2.PNG' %}" alt="Marcus Lee" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">Marcus Lee</h3>
+            <p class="team-role">Counselor</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img src="{% static 'images/user1.PNG' %}" alt="Ella Noor" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">Ella Noor</h3>
+            <p class="team-role">Child Psychologist</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img src="{% static 'images/user4.PNG' %}" alt="Daniel Cruz" class="team-img">
+          <div class="team-meta">
+            <h3 class="team-name">Daniel Cruz</h3>
+            <p class="team-role">Therapist</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Progress lines -->
+    <div class="team-bars">
+      <span class="tbar active"></span>
+      <span class="tbar"></span>
+      <span class="tbar"></span>
+      <span class="tbar"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ---------article section--------- -->
+ <section class="dp-blog">
+  <div class="container">
+
+    <!-- Headings -->
+    <p class="blog-eyebrow reveal b0">From the Blog</p>
+    <h2 class="blog-h1 reveal b1">Latest Articles</h2>
+
+    <!-- Cards -->
+    <div class="row g-4 g-lg-5 justify-content-center">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-4 d-flex">
+        <article class="blog-card reveal c0">
+          <div class="blog-imgwrap">
+            <img src="{% static 'images/blog1.jpg' %}" alt="Therapy for everyday life" class="blog-img">
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">News | April 21 2025</div>
+            <h3 class="blog-title">
+              "Therapy Isn’t Just for Crisis—Here’s Why It Matters Every Day"
+            </h3>
+            <a class="blog-more" data-bs-toggle="collapse" href="#post1" role="button" aria-expanded="false" aria-controls="post1">Read more</a>
+            <div class="collapse blog-collapse" id="post1">
+              <p>
+                Everyday therapy helps you build habits that support mood, sleep, and relationships.
+                Short, consistent sessions add up—teaching skills like reframing thoughts, grounding,
+                and healthy boundary-setting.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-4 d-flex">
+        <article class="blog-card reveal c1">
+          <div class="blog-imgwrap">
+            <img src="{% static 'images/blog2.jpeg' %}" alt="Online therapy effectiveness" class="blog-img">
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">News | April 14 2025</div>
+            <h3 class="blog-title">
+              "Can Online Therapy Be as Effective? Here’s What Research Says"
+            </h3>
+            <a class="blog-more" data-bs-toggle="collapse" href="#post2" role="button" aria-expanded="false" aria-controls="post2">Read more</a>
+            <div class="collapse blog-collapse" id="post2">
+              <p>
+                Multiple studies show outcomes for video-based CBT and mindfulness programs are
+                comparable to in-person care—especially when sessions are regular and homework is practiced.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-4 d-flex">
+        <article class="blog-card reveal c3">
+          <div class="blog-imgwrap">
+            <img src="{% static 'images/blog3.jpg' %}" alt="Breaking the stigma" class="blog-img">
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">News | April 02 2025</div>
+            <h3 class="blog-title">
+              "Breaking the Stigma: Why Seeing a Therapist Is a Strength"
+            </h3>
+            <a class="blog-more" data-bs-toggle="collapse" href="#post3" role="button" aria-expanded="false" aria-controls="post3">Read more</a>
+            <div class="collapse blog-collapse" id="post3">
+              <p>
+                Seeking help shows self-awareness and courage. Therapy gives language to feelings,
+                tools for change, and a safe space for honest reflection.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+     
+    </div>
+  </div>
+</section>
+<!-- -------FAQ Section----- -->
+ <section class="dp-faq" id="faq">
+  <div class="container">
+
+    <!-- Title -->
+    <h2 class="faq-title">FAQs</h2>
+
+    <div class="faq-list">
+
+      <!-- Item 1 (open by default like screenshot) -->
+      <article class="faq-item open">
+        <button class="faq-q" aria-expanded="true">
+          <span class="faq-qno">1.</span>
+          <span class="faq-qtext">How do I know if I need therapy?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a">
+          <p>
+            If you're feeling overwhelmed, anxious, low, or stuck—or simply want to better
+            understand yourself—therapy can help. You don’t need a crisis to benefit from
+            mental health support.
+          </p>
+        </div>
+        <div class="faq-sep"></div>
+      </article>
+
+      <!-- Item 2 -->
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-qno">2.</span>
+          <span class="faq-qtext">What is mental wellness?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a">
+          <p>
+            Mental wellness is your ability to cope with stress, build healthy relationships,
+            manage emotions, and live with purpose. It grows through habits like sleep, movement,
+            connection, and reflection.
+          </p>
+        </div>
+        <div class="faq-sep"></div>
+      </article>
+
+      <!-- Item 3 -->
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-qno">3.</span>
+          <span class="faq-qtext">What types of therapy do you offer?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a">
+          <p>
+            We offer CBT, mindfulness-based therapy, couples and family therapy, and
+            short-term solution-focused counseling. Your therapist will tailor the approach
+            to your goals.
+          </p>
+        </div>
+        <div class="faq-sep"></div>
+      </article>
+
+      <!-- Item 4 -->
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-qno">4.</span>
+          <span class="faq-qtext">What can I expect in a therapy session?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a">
+          <p>
+            Sessions last 45–60 minutes. You’ll discuss what’s happening, learn practical
+            tools, and set small goals. Many people feel lighter after the first visit.
+          </p>
+        </div>
+        <div class="faq-sep"></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // testimonials section
+ const slides = [
+    {
+      text: "“Headspace helped me slow down, breathe, and feel like myself again. The daily check-ins are the perfect reset between a busy day and a calm evening.”",
+      avatar: "{% static 'images/user1.PNG' %}"
+    },
+    {
+      text: "“The meditations are short, approachable, and surprisingly powerful. I feel calmer at work and more present at home with my family.”",
+      avatar: "{% static 'images/user2.PNG' %}"
+    },
+    {
+      text: "“After a few weeks, my sleep improved and my anxiety softened. Loved the gentle guidance and practical tools.”",
+      avatar: "{% static 'images/user3.PNG' %}"
+    },
+    {
+      text: "“I use Dee Plus before big presentations. It grounds me in minutes. The streaks keep me consistent.”",
+      avatar: "{% static 'images/user4.PNG' %}"
+    }
+  ];
+
+  const quoteEl = document.getElementById('tsQuote');
+  const avatarEl = document.getElementById('tsAvatar');
+  const dots = Array.from(document.querySelectorAll('.ts-dot'));
+  const prevBtn = document.querySelector('.ts-prev');
+  const nextBtn = document.querySelector('.ts-next');
+
+  let idx = 0;
+
+  function render(i){
+    // update dots
+    dots.forEach((d,di)=>d.classList.toggle('active', di===i));
+    // animate quote out -> in
+    quoteEl.classList.remove('fade-in');
+    quoteEl.classList.add('fade-out');
+    setTimeout(()=>{
+      quoteEl.textContent = slides[i].text;
+      avatarEl && (avatarEl.src = slides[i].avatar);
+      quoteEl.classList.remove('fade-out');
+      quoteEl.classList.add('fade-in');
+    }, 200);
+  }
+
+  prevBtn.addEventListener('click', ()=>{
+    idx = (idx - 1 + slides.length) % slides.length;
+    render(idx);
+  });
+  nextBtn.addEventListener('click', ()=>{
+    idx = (idx + 1) % slides.length;
+    render(idx);
+  });
+
+  // dots clickable
+  dots.forEach((dot, i)=>{
+    dot.addEventListener('click', ()=>{ idx = i; render(idx); });
+  });
+
+  // initial
+  render(idx);
+
+  // scroll reveal
+  const i2 = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); i2.unobserve(e.target); }
+    });
+  }, {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el=>i2.observe(el));
+
+
+</script>
+  <script src="{% static 'js/home.js' %}" ></script>
+{% endblock %}
